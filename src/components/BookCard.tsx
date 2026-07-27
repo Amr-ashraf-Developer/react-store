@@ -1,28 +1,27 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
 
-interface BookCard{
-    id:string;
-    title:string;
-    image:string;
-    price:number;
+interface BookCardProps {
+  id: string;
+  title: string;
+  image: string;
+  price: number;
 }
 
-const BookCard : React.FC<BookCardProps> =  ({id,image,title,price}) => {
+const BookCard = ({ id, image, title, price }: BookCardProps) => {
   return (
     <div className="border p-4 rounded">
-        
-        <Link to={`product/${id}`}>
-        <img src={image}
-         alt={title} 
-         className="w-full h-32 object-cover mb-2 "
-         />
+      <Link to={`/product/${id}`}>
+        <img
+          src={image}
+          alt={title}
+          className="w-full h-32 object-cover mb-2"
+        />
 
-
-         <h2 className="font-bold">{title}</h2>
-         <p>${price}</p>
-        </Link>
+        <h2 className="font-bold">{title}</h2>
+        <p>${price}</p>
+      </Link>
     </div>
-  )
-}
+  );
+};
 
-export default BookCard
+export default BookCard;
